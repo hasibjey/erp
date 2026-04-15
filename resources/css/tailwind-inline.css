@@ -1,0 +1,45 @@
+/* Grid columns */
+@source inline('grid-cols-3');
+@source inline('grid-cols-4');
+@source inline('grid-cols-5');
+@source inline('grid-cols-6');
+@source inline('grid-cols-7');
+@source inline('grid-cols-8');
+@source inline('grid-cols-9');
+@source inline('grid-cols-10');
+@source inline('grid-cols-11');
+@source inline('grid-cols-12');
+
+/* Layout & display */
+@source inline('hidden');
+@source inline('flex');
+@source inline('w-full');
+@source inline('h-[62px]');
+@source inline('md:h-auto');
+
+/* Transforms & positions */
+@source inline('rotate-0');
+@source inline('rotate-90');
+@source inline('right-full');
+@source inline('top-0');
+@source inline('left-0');
+@source inline('bottom-16');
+@source inline('fixed');
+@source inline('scale-0');
+@source inline('!scale-100');
+
+/* Rings & borders */
+@source inline('ring-2');
+
+/* Animations */
+@source inline('animate-fly_to_cart');
+@source inline('animate-header-slide');
+
+/* Responsive + hover/focus variants example */
+@source inline('sm:flex');
+@source inline('md:flex');
+@source inline('lg:flex');
+@source inline('xl:flex');
+@source inline('hover:scale-105');
+@source inline('focus:scale-105');
+@source inline('active:scale-95');
