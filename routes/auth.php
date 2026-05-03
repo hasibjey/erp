@@ -10,6 +10,7 @@ use App\Livewire\Pages\BankController;
 use App\Livewire\Pages\CustomerController;
 use App\Livewire\Pages\DesignationController;
 use App\Livewire\Pages\EmployeeController;
+use App\Livewire\Pages\ItemController;
 use App\Livewire\Pages\PhoneController;
 use App\Livewire\Pages\SupplierController;
 use App\Livewire\permission\PermissionController;
@@ -63,6 +64,9 @@ Route::middleware(['auth', 'unverified'])->group(function () {
 
     Route::get('phonebook', PhoneController::class)
         ->name('phonebook');
+
+    Route::get('items', ItemController::class)
+        ->name('items');
 });
 
 
