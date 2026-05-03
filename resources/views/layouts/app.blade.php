@@ -8,8 +8,9 @@
     <title>{{ $title ?? config('app.name', 'Laravel') }}</title>
 
     <!-- Scripts -->
-    @vite(['resources/css/admin.css', 'resources/js/admin.js'])
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
     @livewireStyles
+    {{ $css ?? '' }}
 </head>
 
 <body>
@@ -49,6 +50,7 @@
     </form>
 
     @livewireScripts
+    {{ $js ?? '' }}
 </body>
 
 </html>

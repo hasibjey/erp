@@ -30,7 +30,7 @@ class DatabaseSeeder extends Seeder
         // ]);
 
         // Create permissions with 'admin' guard
-        $categories = ['permission', 'role', 'admin'];
+        $categories = ['permission', 'role', 'admin', 'customer', 'supplier', 'employee', 'designations', 'phone', 'bankname', 'bank'];
         $cruds = ['view', 'form', 'store', 'edit', 'update', 'status', 'delete'];
 
         foreach ($categories as $key => $category) {

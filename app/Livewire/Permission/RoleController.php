@@ -12,24 +12,27 @@ use App\Livewire\Permission\Permission as PermissionTrait;
 
 class RoleController extends Component
 {
-    public $roles = [];
+    public $items = [];
     public $permissions = [];
     public $permission = [];
-    public $total = 0;
+    public $limite = 10;
+    public $total_item = 0;
+
     public $id = '';
     public $name = '';
     public $guard_name = 'web';
-    public $isUpdated = false;
     public $src = '';
     public $updatePermissions = [];
+
     public $selectAll = false;
+    public $isUpdated = false;
 
     use PermissionTrait;
 
 
     public function mount()
     {
-        $this->permission('role view');
+        $this->getData();
         $this->getPermission();
     }
 
@@ -62,13 +65,13 @@ class RoleController extends Component
             $q->where('name', 'like', '%' . $this->src . '%');
         });
 
-        $this->total = $query->count();
-        $this->roles = $query->get();
+        $this->total_item = $query->count();
+        $this->items = $query->take($this->limite)->get();
     }
 
     public function store()
     {
-        $this->permission('role create');
+        $this->permission('role store');
 
         $this->validate([
             'name' => ['required', 'string', 'max:255'],
@@ -90,11 +93,14 @@ class RoleController extends Component
     public function edit($id)
     {
         $this->permission('role edit');
+
         $role = Role::find($id);
         $this->id = $role->id;
         $this->name = $role->name;
         $this->permission = $role->permissions->pluck('name')->toArray();
         $this->isUpdated = true;
+
+        $this->dispatch('focus-input', id: 'name');
     }
 
     public function update()
@@ -128,7 +134,7 @@ class RoleController extends Component
 
     public function render()
     {
-        $this->getData();
+        $this->permission('role view');
         return view('livewire.permission.role')->layout('layouts.app')->title('Roles');
     }
 }

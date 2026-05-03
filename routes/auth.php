@@ -5,6 +5,13 @@ use App\Livewire\Auth\AuthenticationController;
 use App\Livewire\Auth\DashboardController;
 use App\Livewire\Auth\RegisterController;
 use App\Livewire\Auth\VerifyController;
+use App\Livewire\Pages\BankAccountController;
+use App\Livewire\Pages\BankController;
+use App\Livewire\Pages\CustomerController;
+use App\Livewire\Pages\DesignationController;
+use App\Livewire\Pages\EmployeeController;
+use App\Livewire\Pages\PhoneController;
+use App\Livewire\Pages\SupplierController;
 use App\Livewire\permission\PermissionController;
 use App\Livewire\permission\RoleController;
 use Illuminate\Support\Facades\Route;
@@ -35,6 +42,27 @@ Route::middleware(['auth', 'unverified'])->group(function () {
 
     Route::get('role', RoleController::class)
         ->name('role');
+
+    Route::get('customers', CustomerController::class)
+        ->name('customers');
+
+    Route::get('designations', DesignationController::class)
+        ->name('designations');
+
+    Route::get('suppliers', SupplierController::class)
+        ->name('suppliers');
+
+    Route::get('employees', EmployeeController::class)
+        ->name('employees');
+
+    Route::get('bank', BankController::class)
+        ->name('bank');
+
+    Route::get('bank/account', BankAccountController::class)
+        ->name('bank.account');
+
+    Route::get('phonebook', PhoneController::class)
+        ->name('phonebook');
 });
 
 

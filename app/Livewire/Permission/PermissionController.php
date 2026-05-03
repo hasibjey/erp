@@ -12,13 +12,16 @@ use function Flasher\Prime\flash;
 
 class PermissionController extends Component
 {
-    public $permissions = [];
-    public $total = 0;
+    public $items = [];
+    public $limite = 1;
+    public $total_item = 10;
+
     public $id = '';
     public $name = '';
     public $guard_name = 'web';
-    public $isUpdated = false;
     public $src = '';
+
+    public $isUpdated = false;
 
     use PermissionTrait;
 
@@ -33,8 +36,14 @@ class PermissionController extends Component
         $query = Permission::orderBy('name', 'ASC')->when($this->src, function ($q) {
             $q->where('name', 'like', '%' . $this->src . '%');
         });
-        $this->total = $query->count();
-        $this->permissions = $query->get();
+        $this->total_item = $query->count();
+        $this->items = $query->take($this->limite)->get();
+    }
+
+    public function loadMore()
+    {
+        $this->limite += 10;
+        $this->getData();
     }
 
     public function resetData()
@@ -70,10 +79,10 @@ class PermissionController extends Component
             'name' => ['required', 'string', 'max:255'],
         ]);
 
-        $crud = ['view', 'form', 'create', 'edit', 'update', 'delete'];
+        $crud = ['view', 'form', 'store', 'edit', 'update', 'status', 'delete'];
 
         foreach ($crud as $key => $value) {
-            Permission::create([
+            Permission::updateOrCreate([
                 'name' => Str::lower($this->name .' '. $value),
                 'guard_name' => $this->guard_name,
             ]);
@@ -94,6 +103,8 @@ class PermissionController extends Component
             $this->name = $permission->name;
             $this->isUpdated = true;
         }
+
+        $this->dispatch('focus-input', id: 'name');
     }
 
     public function update()

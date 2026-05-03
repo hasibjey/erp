@@ -13,18 +13,21 @@ use function Flasher\Prime\flash;
 
 class RegisterController extends Component
 {
-    public $limit = 10;
-    public $admins = [];
+    use Permission;
+
+    public $items = [];
     public $roles = [];
     public $roleSelected = '';
-    public $total = 0;
+    public $limit = 10;
+    public $total_item = 0;
+
     public $id = '';
     public $name = '';
     public $email = '';
-    public $isUpdate = false;
     public $src = '';
 
-    use Permission;
+    public $isUpdated = false;
+
 
 
 
@@ -50,9 +53,9 @@ class RegisterController extends Component
             })
             ->latest();
 
-        $this->total = $query->count();
+        $this->total_item = $query->count();
 
-        $this->admins = $query->take($this->limit)->get();
+        $this->items = $query->take($this->limit)->get();
     }
 
     public function store()
@@ -84,7 +87,7 @@ class RegisterController extends Component
         $this->name = '';
         $this->email = '';
         $this->roleSelected = '';
-        $this->isUpdate = false;
+        $this->isUpdated = false;
     }
 
     public function edit($id)
@@ -96,7 +99,9 @@ class RegisterController extends Component
         $this->name = $admin->name;
         $this->email = $admin->email;
         $this->roleSelected = $admin->roles->first()->name ?? null;
-        $this->isUpdate = true;
+        $this->isUpdated = true;
+
+        $this->dispatch('focus-input', id: 'name');
     }
 
     public function update()
@@ -139,7 +144,8 @@ class RegisterController extends Component
 
     public function render()
     {
+        $this->permission('admin view');
         $this->getData();
-        return view('livewire.auth.register')->layout('layouts.app')->title('Admin Register');
+        return view('livewire.auth.register')->layout('layouts.app')->title('Admins');
     }
 }
