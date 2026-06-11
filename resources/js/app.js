@@ -153,20 +153,27 @@ document.addEventListener("livewire:navigated", function () {
             updateColor();
         });
 
-    // open modal
-    document.querySelectorAll(".modal-btn").forEach((btn) => {
-        btn.addEventListener("click", function () {
-            const modal = document.querySelector(`#${this.dataset.modal}`);
+    // OPEN MODAL (EVENT DELEGATION)
+    document.addEventListener("click", function (e) {
+        const btn = e.target.closest(".modal-btn");
+        if (!btn) return;
+
+        const modal = document.querySelector(`#${btn.dataset.modal}`);
+
+        if (modal) {
             modal.classList.add("!scale-100");
-        });
+        }
     });
 
-    // close button
-    document.querySelectorAll(".modal-close").forEach((btn) => {
-        btn.addEventListener("click", function () {
-            const modal = this.closest(".modal");
+    document.addEventListener("click", function (e) {
+        const btn = e.target.closest(".modal-close");
+        if (!btn) return;
+
+        const modal = btn.closest(".modal");
+
+        if (modal) {
             modal.classList.remove("!scale-100");
-        });
+        }
     });
 
     document.addEventListener("DOMContentLoaded", () => {
@@ -277,6 +284,20 @@ document.addEventListener("livewire:navigated", function () {
         });
     });
 });
+
+window.printPurchase = function(idName) {
+    const content = document.getElementById(idName).innerHTML;
+
+    const originalContent = document.body.innerHTML;
+
+    document.body.innerHTML = content;
+
+    window.print();
+
+    document.body.innerHTML = originalContent;
+
+    location.reload();
+}
 
 window.addEventListener("open-modal", (event) => {
     document.getElementById(event.detail.id).classList.add("!scale-100");

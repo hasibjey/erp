@@ -10,8 +10,11 @@ use App\Livewire\Pages\BankController;
 use App\Livewire\Pages\CustomerController;
 use App\Livewire\Pages\DesignationController;
 use App\Livewire\Pages\EmployeeController;
+use App\Livewire\Pages\InvoiceController;
 use App\Livewire\Pages\ItemController;
 use App\Livewire\Pages\PhoneController;
+use App\Livewire\Pages\PurchaseController;
+use App\Livewire\Pages\PurchaseItemController;
 use App\Livewire\Pages\SupplierController;
 use App\Livewire\permission\PermissionController;
 use App\Livewire\permission\RoleController;
@@ -67,6 +70,12 @@ Route::middleware(['auth', 'unverified'])->group(function () {
 
     Route::get('items', ItemController::class)
         ->name('items');
+
+    Route::get('purcheses/list', PurchaseItemController::class)
+        ->name('purcheses.list');
+        
+    Route::get('purcheses/{invoice?}', PurchaseController::class)
+        ->name('purcheses');
 });
 
 

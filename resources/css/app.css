@@ -171,7 +171,11 @@ button {
 }
 
 .main-container .header {
-    @apply flex items-center justify-between py-4 px-3 shadow shadow-border-secondary/30 z-50 mb-3;
+    @apply flex items-center justify-between py-2 px-3 shadow shadow-border-secondary/30 z-50 mb-3;
+}
+
+.main-container .header > h4 {
+    @apply text-sm;
 }
 
 .main-container .header>.header-nav {
@@ -317,6 +321,11 @@ footer {
     @apply text-center;
 }
 
+.table-solid>thead>tr>th,
+.table-solid>tbody>tr>td {
+    @apply border border-border-secondary/50;
+}
+
 .table-dashed>thead>tr>th,
 .table-dashed>tbody>tr>td {
     @apply border border-dashed border-border-secondary/50;
@@ -360,7 +369,7 @@ footer {
 }
 
 .form-label {
-    @apply text-xs text-text-secondary font-medium;
+    @apply block text-xs text-text-secondary font-medium;
 }
 
 .form-info-text {
@@ -583,7 +592,7 @@ footer {
 }
 
 .form-file {
-    @apply w-full text-sm text-gray-600 border border-border-primary rounded-md file:mr-4 file:py-2 file:px-4 file:border-0 file:bg-border-primary file:text-text-primary file:text-sm file:font-medium;
+    @apply w-full text-sm text-gray-600 border border-border-primary rounded-md cursor-pointer file:cursor-pointer file:mr-4 file:py-2 file:px-4 file:border-0 file:bg-border-primary file:text-text-primary file:text-sm file:font-medium;
 }
 
 .form-file-btn>input {
@@ -753,7 +762,11 @@ footer {
 .btn,
 .btn-badge,
 .btn-badge-top {
-    @apply relative py-1 px-2 border border-border-primary rounded-sm cursor-pointer font-medium;
+    @apply relative text-center py-1 px-2 border border-border-primary rounded-sm cursor-pointer font-medium outline-0;
+}
+
+.link {
+    @apply block;
 }
 
 .btn-badge {
@@ -765,27 +778,31 @@ footer {
 }
 
 .btn-primary {
-    @apply bg-blue-500 text-white border-blue-500 transition-all duration-300 hover:bg-blue-600 hover:border-blue-600;
+    @apply bg-blue-500 text-white border-blue-500 transition-all duration-300 hover:bg-blue-600 hover:border-blue-600 focus:bg-blue-600 focus:border-blue-600;
 }
 
 .btn-secondary {
-    @apply bg-gray-500 text-white border-gray-500 transition-all duration-300 hover:bg-gray-600 hover:border-gray-600;
+    @apply bg-gray-500 text-white border-gray-500 transition-all duration-300 hover:bg-gray-600 hover:border-gray-600 focus:bg-gray-600 focus:border-gray-600;
 }
 
 .btn-success {
-    @apply bg-green-600 text-white border-green-600 transition-all duration-300 hover:bg-green-700 hover:border-green-700;
+    @apply bg-green-600 text-white border-green-600 transition-all duration-300 hover:bg-green-700 hover:border-green-700 focus:bg-green-700 focus:border-green-700;
 }
 
 .btn-danger {
-    @apply bg-red-500 text-white border-red-500 transition-all duration-300 hover:bg-red-600 hover:border-red-600;
+    @apply bg-red-500 text-white border-red-500 transition-all duration-300 hover:bg-red-600 hover:border-red-600 focus:bg-red-600 focus:border-red-600;
 }
 
 .btn-warning {
-    @apply bg-amber-500 text-white border-amber-500 transition-all duration-300 hover:bg-amber-600 hover:border-amber-600;
+    @apply bg-amber-500 text-white border-amber-500 transition-all duration-300 hover:bg-amber-600 hover:border-amber-600 focus:bg-amber-600 focus:border-amber-600;
 }
 
 .btn-info {
-    @apply bg-teal-500 text-white border-teal-500 transition-all duration-300 hover:bg-teal-600 hover:border-teal-600;
+    @apply bg-teal-500 text-white border-teal-500 transition-all duration-300 hover:bg-teal-600 hover:border-teal-600 focus:bg-teal-600 focus:border-teal-600;
+}
+
+.btn-dark {
+    @apply bg-gray-800 text-white border-gray-800 transition-all duration-300 hover:bg-gray-900 hover:border-gray-900 focus:bg-gray-900 focus:border-gray-900;
 }
 
 .btn-badge>span:last-child {
@@ -1051,4 +1068,11 @@ footer {
 
 .tox .tox-edit-area::before {
     @apply !border-nav-text-active
+}
+
+@media print {
+    img {
+        display: block !important;
+        visibility: visible !important;
+    }
 }

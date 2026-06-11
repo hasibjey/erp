@@ -1,5 +1,5 @@
 @if ($type == 'modal')
-    <form wire:submit.prevent="{{ $action }}" :isButton="false">
+    <form wire:submit.prevent="{{ $action }}" :isButton="false" enctype="multipart/form-data">
         {{ $slot }}
 
         @if ($isButton)
